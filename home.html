@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد سعيد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr auto; 
+            background-color: #f4f7f6; 
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: #f5a623; 
+        }
+        header h1 span {
+            color: #ffffff;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* تم تعديل هذا الجزء ليكون class="thevideo" 
+         وإضافة object-fit: cover لضبط أبعاد الفيديو
+        */
+        main .thevideo {
+            width: 100%;
+            max-width: 600px;
+            height: 60vh;
+            object-fit: cover; 
+            border-radius: 20px; 
+            border: 5px solid white; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+            animation: softPulse 4s infinite alternate ease-in-out; 
+        }
+
+        @keyframes softPulse {
+            0% { transform: scale(1); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+            100% { transform: scale(1.02); box-shadow: 0 15px 40px rgba(0,0,0,0.25); }
+        }
+
+        footer {
+            background-color: #ffffff;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+        }
+
+        footer input[type="button"] {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            background-color: #f5a623;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        footer input[type="button"]:hover {
+            background-color: #1e3c72; 
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    
+    <audio autoplay loop id="eidSong">
+        <source src="song.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوتيات.
+    </audio>
+    
+    <header>
+        <h1>عيدكم مبارك يا <span><span id="name1"></span></span></h1>
+    </header>
+    
+    <main>
+        <video class="thevideo" autoplay loop muted playsinline>
+            <source src="./video.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+    </main>
+    
+    <footer>
+        <input type="button" value="تغيير الاسم" onclick="window.location.href='./index.html'">
+    </footer>
+    
+    <script src="./script.js"></script>
+</body>
+</html>

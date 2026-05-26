@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أدخل اسمك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            user-select: none;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .card h2 {
+            color: #1e3c72;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        .inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        #name {
+            width: 100%;
+            height: 50px;
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        #name:focus {
+            border-color: #f5a623;
+            outline: none;
+        }
+        .sup {
+            height: 50px;
+            border-radius: 10px;
+            border: none;
+            background-color: #f5a623;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .sup:hover {
+            background-color: #d48c1c;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>شاركنا فرحة العيد 🎉</h2>
+        <div class="inputs">
+            <input type="text" placeholder="اكتب اسمك هنا..." id="name" required>
+            <input class="sup" type="button" value="دخول" onclick="submitName()">
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
